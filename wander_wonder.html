@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wander & Wonder — Flights, Hotels, Holidays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#e63946;
+  --red-dark:#c1121f;
+  --red-light:#ff6b6b;
+  --navy:#0d1b2a;
+  --navy-mid:#1b2838;
+  --slate:#415a77;
+  --sky:#e8f4f8;
+  --gold:#f4a261;
+  --gold-light:#ffecd2;
+  --white:#ffffff;
+  --gray-100:#f8f9fa;
+  --gray-200:#e9ecef;
+  --gray-400:#adb5bd;
+  --gray-600:#6c757d;
+  --gray-800:#343a40;
+  --font-display:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.06);
+  --shadow-md:0 4px 20px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.15);
+  --shadow-xl:0 24px 64px rgba(0,0,0,.2);
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:20px;
+  --radius-xl:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:#f0f4f8;color:var(--gray-800);overflow-x:hidden;}
+
+/* ══════════ SCROLLBAR ══════════ */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:#f0f0f0;}
+::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:#aaa;}
+
+/* ══════════ NAV ══════════ */
+nav{
+  background:var(--white);
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 48px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid var(--gray-200);
+  box-shadow:var(--shadow-sm);
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-mark{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);
+  font-weight:800;font-size:16px;color:#fff;
+  letter-spacing:-1px;
+  box-shadow:0 4px 12px rgba(230,57,70,.35);
+}
+.logo-words{display:flex;flex-direction:column;}
+.logo-main{font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.3px;line-height:1.1;}
+.logo-sub{font-size:10px;color:var(--gray-400);font-weight:500;letter-spacing:.5px;text-transform:uppercase;}
+.nav-links{display:flex;gap:6px;}
+.nav-link{
+  text-decoration:none;color:var(--gray-600);font-size:13px;font-weight:500;
+  padding:7px 14px;border-radius:var(--radius-sm);transition:all .2s;
+}
+.nav-link:hover,.nav-link.active{background:var(--sky);color:var(--red);}
+.nav-right{display:flex;align-items:center;gap:10px;position:relative;}
+.btn-support{
+  background:transparent;border:1.5px solid var(--gray-200);
+  color:var(--gray-600);font-size:13px;font-weight:500;
+  padding:7px 16px;border-radius:20px;cursor:pointer;
+  font-family:var(--font-body);transition:all .2s;
+}
+.btn-support:hover{border-color:var(--red);color:var(--red);}
+.btn-login{
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  color:#fff;border:none;padding:8px 22px;border-radius:20px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:var(--font-body);
+  box-shadow:0 4px 12px rgba(230,57,70,.3);
+  transition:all .2s;
+}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(230,57,70,.4);}
+
+/* Logged in user btn */
+.user-btn{
+  display:none;align-items:center;gap:8px;
+  background:var(--navy);color:#fff;border:none;
+  padding:6px 16px 6px 8px;border-radius:24px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:var(--font-body);transition:all .2s;
+}
+.user-btn:hover{background:var(--slate);}
+.user-avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;
+}
+.user-dropdown{
+  position:absolute;top:52px;right:0;
+  background:#fff;border-radius:var(--radius-md);
+  box-shadow:var(--shadow-xl);
+  width:256px;padding:8px;z-index:500;
+  display:none;border:1px solid var(--gray-200);
+  animation:dropIn .18s ease;
+}
+.user-dropdown.open{display:block;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.ud-header{padding:12px 14px 10px;border-bottom:1px solid var(--gray-100);margin-bottom:6px;}
+.ud-name{font-size:15px;font-weight:700;color:var(--navy);font-family:var(--font-display);}
+.ud-email{font-size:12px;color:var(--gray-400);margin-top:2px;}
+.ud-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:var(--radius-sm);
+  font-size:13px;font-weight:500;color:var(--gray-600);
+  cursor:pointer;transition:background .15s;text-decoration:none;
+}
+.ud-item:hover{background:var(--gray-100);color:var(--red);}
+.ud-item.danger{color:var(--red);}
+.ud-sep{border:none;border-top:1px solid var(--gray-100);margin:6px 0;}
+
+/* ══════════ HERO ══════════ */
+.hero{
+  background:linear-gradient(160deg,var(--navy) 0%,#162032 40%,#1d2d44 70%,var(--slate) 100%);
+  padding:48px 48px 0;
+  position:relative;overflow:hidden;
+  min-height:380px;
+}
+.hero-bg-pattern{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(230,57,70,.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(100,130,180,.1) 0%, transparent 40%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 0,transparent 50%);
+  background-size:auto,auto,24px 24px;
+}
+.hero-floats{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.float-orb{
+  position:absolute;border-radius:50%;filter:blur(60px);opacity:.25;
+  animation:floatOrb 8s ease-in-out infinite;
+}
+.float-orb:nth-child(1){width:300px;height:300px;background:var(--red);top:-80px;right:10%;animation-delay:0s;}
+.float-orb:nth-child(2){width:200px;height:200px;background:#4fc3f7;bottom:-60px;right:30%;animation-delay:-3s;}
+.float-orb:nth-child(3){width:160px;height:160px;background:var(--gold);top:20%;left:-40px;animation-delay:-5s;}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,-20px) scale(1.05);}}
+
+.hero-content{position:relative;z-index:2;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(230,57,70,.2);border:1px solid rgba(230,57,70,.35);
+  color:rgba(255,255,255,.9);font-size:11px;font-weight:600;
+  padding:4px 12px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--red-light);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:36px;font-weight:800;color:#fff;
+  line-height:1.15;letter-spacing:-.5px;
+  margin-bottom:8px;
+}
+.hero-title span{color:var(--red-light);}
+.hero-subtitle{font-size:15px;color:rgba(255,255,255,.65);font-weight:400;margin-bottom:28px;}
+
+/* ══════════ TABS ══════════ */
+.tabs-bar{display:flex;gap:4px;margin-bottom:0;}
+.tab-btn{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.75);font-size:13px;font-weight:600;
+  padding:10px 18px;border-radius:10px 10px 0 0;cursor:pointer;
+  font-family:var(--font-body);transition:all .2s;
+}
+.tab-btn:hover{background:rgba(255,255,255,.18);}
+.tab-btn.active{
+  background:#fff;color:var(--red);
+  border-bottom-color:#fff;
+  box-shadow:0 -4px 12px rgba(0,0,0,.08);
+}
+.tab-icon{font-size:15px;}
+
+/* ══════════ SEARCH BOX ══════════ */
+.search-card{
+  background:#fff;border-radius:0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  padding:28px;
+  box-shadow:var(--shadow-xl);
+  position:relative;z-index:2;
+}
+.trip-toggles{display:flex;gap:24px;margin-bottom:22px;}
+.radio-opt{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;font-weight:600;color:var(--gray-600);}
+.radio-opt input{accent-color:var(--red);width:16px;height:16px;}
+.radio-opt:has(input:checked){color:var(--navy);}
+
+/* Search fields row */
+.fields-row{
+  display:flex;align-items:stretch;
+  border:1.5px solid var(--gray-200);
+  border-radius:var(--radius-md);
+  overflow:visible;
+  position:relative;
+}
+.field{
+  flex:1;padding:14px 18px;
+  border-right:1px solid var(--gray-200);
+  cursor:pointer;transition:background .15s;position:relative;
+  min-width:0;
+}
+.field:last-child{border-right:none;}
+.field:hover{background:var(--sky);}
+.field:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md);}
+.field:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0;}
+.field-lbl{
+  font-size:10px;font-weight:700;color:var(--gray-400);
+  text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;
+  display:block;
+}
+.field-val{font-size:22px;font-weight:700;color:var(--navy);font-family:var(--font-display);line-height:1;}
+.field-sub{font-size:11px;color:var(--gray-400);margin-top:4px;}
+.field input,
+.field select{
+  width:100%;border:none;outline:none;
+  font-size:22px;font-weight:700;color:var(--navy);
+  background:transparent;font-family:var(--font-display);
+  padding:0;
+}
+.field input::placeholder{color:var(--gray-200);font-size:18px;}
+.field select{font-size:14px;font-weight:600;cursor:pointer;}
+
+.swap-btn{
+  position:absolute;right:-18px;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;border-radius:50%;
+  background:#fff;border:2px solid var(--gray-200);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--red);font-size:16px;z-index:10;
+  transition:all .2s;box-shadow:var(--shadow-sm);
+}
+.swap-btn:hover{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(-50%) rotate(180deg);}
+
+.date-pax-row{
+  display:flex;align-items:stretch;
+  border:1.5px solid var(--gray-200);
+  border-radius:var(--radius-md);
+  margin-top:12px;overflow:hidden;
+}
+.date-f{flex:1;padding:12px 18px;border-right:1px solid var(--gray-200);cursor:pointer;transition:background .15s;}
+.date-f:hover{background:var(--sky);}
+.date-f label{display:block;font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;}
+.date-f input{width:100%;border:none;outline:none;font-size:16px;font-weight:600;color:var(--navy);background:transparent;font-family:var(--font-body);cursor:pointer;}
+.pax-f{
+  width:200px;padding:12px 18px;cursor:pointer;
+  transition:background .15s;
+}
+.pax-f:hover{background:var(--sky);}
+.pax-f label{display:block;font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;}
+.pax-f .pv{font-size:16px;font-weight:600;color:var(--navy);}
+.pax-f .ps{font-size:11px;color:var(--gray-400);}
+
+.search-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;}
+.btn-search{
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  color:#fff;border:none;
+  padding:15px 56px;border-radius:var(--radius-xl);
+  font-size:16px;font-weight:700;cursor:pointer;
+  font-family:var(--font-display);letter-spacing:.3px;
+  box-shadow:0 6px 20px rgba(230,57,70,.4);
+  transition:all .2s;
+}
+.btn-search:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(230,57,70,.5);}
+.btn-search:active{transform:scale(.98);}
+
+/* ══════════ TICKER ══════════ */
+.ticker{background:#fff;border-bottom:1px solid var(--gray-200);overflow:hidden;padding:11px 0;}
+.ticker-track{
+  display:flex;gap:28px;
+  animation:ticker 30s linear infinite;
+  width:max-content;
+}
+.ticker:hover .ticker-track{animation-play-state:paused;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.tick-pill{
+  display:flex;align-items:center;gap:6px;
+  background:var(--gray-100);border:1px solid var(--gray-200);
+  border-radius:20px;padding:5px 14px;
+  font-size:12px;font-weight:600;color:var(--slate);
+  white-space:nowrap;cursor:pointer;transition:all .2s;
+}
+.tick-pill:hover{background:var(--sky);color:var(--red);border-color:rgba(230,57,70,.3);}
+.tick-pill .tg{font-size:10px;font-weight:700;color:var(--red);margin-left:2px;}
+
+/* ══════════ MAIN ══════════ */
+main{max-width:1140px;margin:0 auto;padding:40px 24px;}
+
+/* Section headers */
+.sec{margin-bottom:40px;}
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.sec-hdr h2{
+  font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);
+  display:flex;align-items:center;gap:8px;
+}
+.sec-hdr h2::before{
+  content:'';display:block;width:4px;height:20px;
+  background:linear-gradient(to bottom,var(--red),var(--red-dark));
+  border-radius:2px;
+}
+.sec-hdr a{
+  font-size:13px;font-weight:600;color:var(--red);
+  text-decoration:none;display:flex;align-items:center;gap:4px;
+}
+.sec-hdr a:hover{text-decoration:underline;}
+
+/* ══════════ WELCOME BANNER ══════════ */
+.welcome-banner{
+  display:none;
+  background:linear-gradient(135deg,var(--navy) 0%,#1d3461 50%,#2a4a7f 100%);
+  border-radius:var(--radius-lg);padding:24px 28px;
+  margin-bottom:32px;
+  position:relative;overflow:hidden;
+}
+.welcome-banner.show{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.welcome-banner::after{
+  content:'✈️';position:absolute;right:180px;top:50%;
+  transform:translateY(-50%);font-size:80px;opacity:.06;
+}
+.wb-left{display:flex;align-items:center;gap:16px;}
+.wb-av{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;color:#fff;
+  box-shadow:0 4px 16px rgba(230,57,70,.45);
+  font-family:var(--font-display);
+}
+.wb-greet{font-size:13px;color:rgba(255,255,255,.55);}
+.wb-name{font-family:var(--font-display);font-size:22px;font-weight:800;color:#fff;}
+.wb-stats{display:flex;gap:28px;}
+.wb-stat{text-align:center;}
+.wb-stat .sv{font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--red-light);}
+.wb-stat .sl{font-size:11px;color:rgba(255,255,255,.5);}
+
+/* ══════════ WALLET ══════════ */
+.wallet-card{
+  background:linear-gradient(135deg,#5c5ce0,#7b3fe4,#9e2ab8);
+  border-radius:var(--radius-lg);padding:22px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;overflow:hidden;position:relative;
+  margin-bottom:24px;
+}
+.wallet-card::before{
+  content:'';position:absolute;right:-20px;top:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:rgba(255,255,255,.07);
+}
+.wallet-card::after{
+  content:'💎';position:absolute;right:28px;top:50%;
+  transform:translateY(-50%);font-size:52px;opacity:.15;
+}
+.wc-label{font-size:11px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.7px;}
+.wc-amount{font-family:var(--font-display);font-size:30px;font-weight:800;color:#fff;margin:3px 0;}
+.wc-desc{font-size:12px;color:rgba(255,255,255,.55);}
+.wc-btn{
+  background:rgba(255,255,255,.15);color:#fff;
+  border:1px solid rgba(255,255,255,.25);
+  padding:10px 20px;border-radius:20px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:var(--font-body);
+  backdrop-filter:blur(8px);transition:all .2s;
+}
+.wc-btn:hover{background:rgba(255,255,255,.25);}
+
+/* ══════════ DASHBOARD CARDS ══════════ */
+.dashboard-section{display:none;margin-bottom:36px;}
+.dashboard-section.show{display:block;}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+.dash-card{
+  background:#fff;border-radius:var(--radius-md);padding:22px;
+  border:1px solid var(--gray-200);
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:all .2s;
+}
+.dash-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.dash-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--red),var(--red-light));
+}
+.dc-label{font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;}
+.dc-val{font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+.dc-sub{font-size:12px;color:var(--gray-400);}
+.dc-icon{position:absolute;right:18px;top:18px;font-size:28px;opacity:.12;}
+
+/* ══════════ BOOKINGS LIST ══════════ */
+.booking-list{display:flex;flex-direction:column;gap:12px;margin-bottom:28px;}
+.bk-item{
+  background:#fff;border-radius:var(--radius-md);padding:16px 20px;
+  border:1px solid var(--gray-200);
+  display:flex;align-items:center;gap:16px;
+  cursor:pointer;transition:all .2s;
+}
+.bk-item:hover{box-shadow:var(--shadow-md);border-color:rgba(230,57,70,.2);}
+.bk-ico{
+  width:46px;height:46px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+}
+.bk-info{flex:1;}
+.bk-route{font-size:15px;font-weight:700;color:var(--navy);font-family:var(--font-display);}
+.bk-detail{font-size:12px;color:var(--gray-400);margin-top:3px;}
+.bk-status{font-size:11px;font-weight:700;padding:4px 12px;border-radius:12px;}
+.bk-status.conf{background:#e8f5e9;color:#2e7d32;}
+.bk-status.soon{background:#e3f2fd;color:#1565c0;}
+.bk-price{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--red);text-align:right;}
+.bk-price span{display:block;font-size:10px;font-weight:400;color:var(--gray-400);font-family:var(--font-body);}
+
+/* ══════════ QUICK LINKS ══════════ */
+.quick-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
+.ql{
+  background:#fff;border-radius:var(--radius-md);
+  padding:20px 10px;text-align:center;cursor:pointer;
+  border:1px solid var(--gray-200);transition:all .2s;
+  text-decoration:none;
+}
+.ql:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(230,57,70,.25);}
+.ql-ico{font-size:30px;margin-bottom:10px;}
+.ql-lbl{font-size:12px;font-weight:600;color:var(--slate);display:block;}
+
+/* ══════════ DESTINATION CARDS ══════════ */
+.dest-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:16px;
+}
+.dest-card{
+  background:#fff;border-radius:var(--radius-md);overflow:hidden;
+  cursor:pointer;border:1px solid var(--gray-200);transition:all .25s;
+}
+.dest-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.dest-img{
+  height:140px;display:flex;align-items:center;justify-content:center;
+  font-size:52px;position:relative;
+}
+.dest-badge{
+  position:absolute;top:10px;right:10px;
+  background:var(--red);color:#fff;
+  font-size:10px;font-weight:700;
+  padding:3px 8px;border-radius:10px;letter-spacing:.3px;
+}
+.dest-badge.gold{background:var(--gold);}
+.dest-body{padding:14px;}
+.dest-city{font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--navy);}
+.dest-type{font-size:12px;color:var(--gray-400);margin-top:2px;}
+.dest-price{
+  font-size:14px;font-weight:700;color:var(--red);
+  margin-top:8px;display:flex;align-items:center;gap:4px;
+}
+.dest-price-old{font-size:12px;color:var(--gray-400);text-decoration:line-through;font-weight:400;}
+
+/* ══════════ OFFER CARDS ══════════ */
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.offer-card{
+  background:#fff;border-radius:var(--radius-md);padding:18px;
+  border:1px solid var(--gray-200);
+  display:flex;gap:14px;align-items:flex-start;
+  cursor:pointer;transition:all .2s;overflow:hidden;position:relative;
+}
+.offer-card:hover{box-shadow:var(--shadow-md);border-color:rgba(230,57,70,.2);}
+.offer-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--red),var(--red-light));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.offer-card:hover::after{transform:scaleX(1);}
+.offer-ico{
+  width:52px;height:52px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.offer-card h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px;font-family:var(--font-display);}
+.offer-card p{font-size:12px;color:var(--gray-600);line-height:1.6;}
+.offer-code{
+  display:inline-block;margin-top:6px;
+  font-size:11px;font-weight:700;color:var(--red);
+  background:var(--sky);padding:3px 10px;border-radius:5px;
+  border:1px dashed rgba(230,57,70,.3);letter-spacing:.5px;
+}
+
+/* ══════════ TESTIMONIALS ══════════ */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.testi-card{
+  background:#fff;border-radius:var(--radius-md);padding:20px;
+  border:1px solid var(--gray-200);transition:all .2s;
+}
+.testi-card:hover{box-shadow:var(--shadow-md);}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:10px;}
+.testi-text{font-size:13px;color:var(--gray-600);line-height:1.7;margin-bottom:14px;font-style:italic;}
+.testi-user{display:flex;align-items:center;gap:10px;}
+.testi-av{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;color:#fff;
+  font-family:var(--font-display);flex-shrink:0;
+}
+.testi-nm{font-size:13px;font-weight:700;color:var(--navy);font-family:var(--font-display);}
+.testi-loc{font-size:11px;color:var(--gray-400);}
+
+/* ══════════ APP BANNER ══════════ */
+.app-banner{
+  background:linear-gradient(135deg,var(--navy) 0%,#162032 60%,#1d3461 100%);
+  border-radius:var(--radius-lg);padding:40px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;margin-top:20px;position:relative;overflow:hidden;
+}
+.app-banner::before{
+  content:'';position:absolute;right:200px;top:-60px;
+  width:240px;height:240px;border-radius:50%;
+  background:rgba(230,57,70,.12);
+}
+.ab-title{
+  font-family:var(--font-display);font-size:26px;font-weight:800;color:#fff;
+  margin-bottom:6px;
+}
+.ab-sub{font-size:14px;color:rgba(255,255,255,.55);margin-bottom:20px;}
+.ab-btns{display:flex;gap:12px;}
+.app-btn{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;padding:12px 18px;border-radius:var(--radius-sm);
+  cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.app-btn:hover{background:rgba(255,255,255,.2);}
+.app-btn-icon{font-size:24px;}
+.app-btn-text{display:flex;flex-direction:column;}
+.app-btn-small{font-size:10px;color:rgba(255,255,255,.5);}
+.app-btn-big{font-size:14px;font-weight:700;}
+.ab-phones{font-size:80px;opacity:.15;position:absolute;right:48px;}
+
+/* ══════════ RESULTS PANEL ══════════ */
+.results-panel{
+  display:none;background:#fff;border-radius:var(--radius-md);
+  border:1px solid var(--gray-200);margin-bottom:32px;
+  overflow:hidden;
+}
+.results-panel.show{display:block;animation:slideDown .3s ease;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);}}
+.results-hdr{
+  background:linear-gradient(135deg,var(--navy),var(--slate));
+  color:#fff;padding:18px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.results-hdr h3{font-family:var(--font-display);font-size:17px;font-weight:700;}
+.results-hdr span{font-size:13px;opacity:.7;}
+.flight-item{
+  display:flex;align-items:center;gap:18px;padding:18px 24px;
+  border-bottom:1px solid var(--gray-100);transition:background .15s;cursor:pointer;
+}
+.flight-item:hover{background:var(--gray-100);}
+.flight-item:last-child{border-bottom:none;}
+.al-logo{
+  width:44px;height:44px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:.5px;
+}
+.fl-times{flex:1;}
+.fl-route{display:flex;align-items:center;gap:14px;}
+.fl-time{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--navy);}
+.fl-mid{flex:1;text-align:center;}
+.fl-mid-line{height:1px;background:var(--gray-200);position:relative;margin-bottom:4px;}
+.fl-mid-line::before{content:'✈';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:0 6px;font-size:12px;color:var(--gray-400);}
+.fl-dur{font-size:11px;color:var(--gray-400);text-align:center;}
+.fl-meta{font-size:12px;color:var(--gray-400);margin-top:5px;}
+.fl-stop{color:#27ae60;font-weight:600;}
+.fl-price{text-align:right;flex-shrink:0;}
+.fl-amount{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--red);}
+.fl-per{font-size:11px;color:var(--gray-400);}
+.fl-book{
+  display:block;margin-top:6px;
+  background:var(--red);color:#fff;border:none;
+  padding:7px 16px;border-radius:var(--radius-sm);
+  font-size:12px;font-weight:700;cursor:pointer;
+  font-family:var(--font-body);transition:all .2s;
+}
+.fl-book:hover{background:var(--red-dark);}
+
+/* ══════════ FOOTER ══════════ */
+footer{
+  background:var(--navy);color:#aaa;
+  padding:48px 0 0;margin-top:48px;
+}
+.footer-inner{max-width:1140px;margin:0 auto;padding:0 24px;}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+  padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.footer-brand .footer-logo{
+  font-family:var(--font-display);font-size:22px;font-weight:800;
+  color:#fff;margin-bottom:10px;
+}
+.footer-brand p{font-size:13px;line-height:1.8;color:rgba(255,255,255,.4);margin-bottom:16px;}
+.footer-social{display:flex;gap:8px;}
+.social-ic{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:pointer;color:rgba(255,255,255,.5);
+  transition:all .2s;text-decoration:none;
+}
+.social-ic:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.footer-col h4{
+  font-family:var(--font-display);font-size:13px;font-weight:700;
+  color:#fff;margin-bottom:16px;text-transform:uppercase;letter-spacing:.6px;
+}
+.footer-col a{
+  display:block;font-size:13px;color:rgba(255,255,255,.4);
+  text-decoration:none;margin-bottom:10px;transition:color .2s;
+}
+.footer-col a:hover{color:var(--red-light);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;font-size:12px;color:rgba(255,255,255,.3);
+  flex-wrap:wrap;gap:10px;
+}
+.footer-bottom-links{display:flex;gap:20px;}
+.footer-bottom-links a{color:rgba(255,255,255,.3);text-decoration:none;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,.6);}
+
+/* ══════════ MODALS ══════════ */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.6);z-index:2000;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.overlay.open{display:flex;}
+.modal{
+  background:#fff;border-radius:var(--radius-xl);
+  width:440px;max-width:96vw;overflow:hidden;
+  box-shadow:var(--shadow-xl);
+  animation:modalIn .25s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:scale(1);}}
+.modal-hdr{
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  padding:28px 28px 22px;color:#fff;position:relative;
+}
+.modal-hdr-ico{position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:42px;opacity:.2;}
+.modal-hdr h3{font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:4px;}
+.modal-hdr p{font-size:13px;opacity:.8;}
+.modal-body{padding:24px 28px 28px;}
+.step-dots{display:flex;gap:7px;justify-content:center;margin-bottom:22px;}
+.step-dot{width:8px;height:8px;border-radius:4px;background:var(--gray-200);transition:all .3s;}
+.step-dot.on{width:24px;background:var(--red);}
+.m-field{margin-bottom:16px;}
+.m-field label{display:block;font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;}
+.m-field input{
+  width:100%;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);
+  padding:12px 14px;font-size:15px;outline:none;
+  font-family:var(--font-body);transition:all .2s;background:var(--gray-100);
+}
+.m-field input:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 3px rgba(230,57,70,.08);}
+.social-btns{display:flex;gap:10px;margin-bottom:14px;}
+.soc-btn{
+  flex:1;border:1.5px solid var(--gray-200);background:#fff;
+  border-radius:var(--radius-sm);padding:10px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  color:var(--gray-600);transition:all .2s;font-family:var(--font-body);
+}
+.soc-btn:hover{border-color:var(--gray-400);box-shadow:var(--shadow-sm);}
+.divider{
+  text-align:center;color:var(--gray-400);font-size:12px;
+  margin:14px 0;position:relative;
+}
+.divider::before,.divider::after{
+  content:'';display:inline-block;width:55px;height:1px;
+  background:var(--gray-200);vertical-align:middle;margin:0 10px;
+}
+.m-btns{display:flex;gap:10px;margin-top:20px;}
+.btn-cancel{
+  flex:1;background:var(--gray-100);color:var(--gray-600);border:none;
+  padding:13px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;
+  cursor:pointer;transition:background .2s;font-family:var(--font-body);
+}
+.btn-cancel:hover{background:var(--gray-200);}
+.btn-go{
+  flex:2;background:linear-gradient(135deg,var(--red),var(--red-dark));
+  color:#fff;border:none;padding:13px;border-radius:var(--radius-sm);
+  font-size:14px;font-weight:700;cursor:pointer;
+  transition:all .2s;font-family:var(--font-body);letter-spacing:.2px;
+}
+.btn-go:hover{opacity:.9;}
+.terms{font-size:11px;color:var(--gray-400);text-align:center;margin-top:14px;line-height:1.7;}
+.terms a{color:var(--red);text-decoration:none;}
+
+/* OTP boxes */
+.otp-row{display:flex;gap:10px;justify-content:center;margin:10px 0 20px;}
+.otp-box{
+  width:52px;height:56px;border:1.5px solid var(--gray-200);
+  border-radius:var(--radius-sm);text-align:center;font-size:22px;
+  font-weight:700;outline:none;background:var(--gray-100);
+  transition:all .2s;font-family:var(--font-display);
+}
+.otp-box:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 3px rgba(230,57,70,.1);}
+
+/* PAX modal */
+.pax-modal{max-width:380px;}
+.pax-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid var(--gray-100);
+}
+.pax-row:last-child{border-bottom:none;}
+.pax-label{font-size:14px;font-weight:600;color:var(--navy);}
+.pax-sub{font-size:11px;color:var(--gray-400);}
+.pax-controls{display:flex;align-items:center;gap:14px;}
+.pax-btn{
+  width:32px;height:32px;border-radius:50%;
+  border:1.5px solid var(--gray-200);background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;cursor:pointer;color:var(--navy);transition:all .2s;
+}
+.pax-btn:hover{border-color:var(--red);color:var(--red);}
+.pax-count{font-size:16px;font-weight:700;color:var(--navy);width:20px;text-align:center;font-family:var(--font-display);}
+.class-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px;}
+.cls-btn{
+  padding:10px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);
+  font-size:13px;font-weight:600;color:var(--gray-600);background:#fff;
+  cursor:pointer;transition:all .2s;font-family:var(--font-body);
+}
+.cls-btn:hover{border-color:var(--red);color:var(--red);}
+.cls-btn.sel{background:rgba(230,57,70,.07);border-color:var(--red);color:var(--red);}
+
+/* ══════════ PANEL TABS ══════════ */
+.panel{display:none;}
+.panel.active{display:block;}
+
+/* ══════════ ANIMATIONS ══════════ */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.fade-left{opacity:0;transform:translateX(-24px);transition:opacity .5s ease,transform .5s ease;}
+.fade-left.visible{opacity:1;transform:translateX(0);}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media(max-width:768px){
+  nav{padding:0 16px;}
+  .nav-links{display:none;}
+  .hero{padding:32px 16px 0;}
+  .hero-title{font-size:26px;}
+  .search-card{padding:16px;}
+  .fields-row{flex-direction:column;border-radius:var(--radius-sm);}
+  .field{border-right:none;border-bottom:1px solid var(--gray-200);}
+  .date-pax-row{flex-direction:column;}
+  .date-f{border-right:none;border-bottom:1px solid var(--gray-200);}
+  .quick-grid{grid-template-columns:repeat(3,1fr);}
+  .dest-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .dash-grid{grid-template-columns:1fr;}
+  .wb-stats{display:none;}
+  .app-banner{flex-direction:column;text-align:center;padding:28px 20px;}
+  .ab-btns{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="mainNav">
+  <a class="logo" href="#">
+    <div class="logo-mark">W&W</div>
+    <div class="logo-words">
+      <span class="logo-main">Wander & Wonder</span>
+      <span class="logo-sub">Travel Smarter</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="#" onclick="switchTab('flights');return false;">✈ Flights</a>
+    <a class="nav-link" href="#" onclick="switchTab('hotels');return false;">🏨 Hotels</a>
+    <a class="nav-link" href="#" onclick="switchTab('holidays');return false;">🌅 Holidays</a>
+    <a class="nav-link" href="#" onclick="switchTab('trains');return false;">🚂 Trains</a>
+    <a class="nav-link" href="#" onclick="switchTab('buses');return false;">🚌 Buses</a>
+    <a class="nav-link" href="#">💼 myBiz</a>
+  </div>
+  <div class="nav-right" id="navRight">
+    <button class="btn-support">24/7 Support</button>
+    <button class="btn-login" id="navLoginBtn" onclick="openLogin()">Login / Sign Up</button>
+    <button class="user-btn" id="navUserBtn" onclick="toggleDd()">
+      <div class="user-avatar" id="navAv">US</div>
+      <span id="navUname">User</span>
+    </button>
+    <div class="user-dropdown" id="userDd">
+      <div class="ud-header">
+        <div class="ud-name" id="udName">User</div>
+        <div class="ud-email" id="udEmail">user@email.com</div>
+      </div>
+      <a class="ud-item" href="#">👤 My Profile</a>
+      <a class="ud-item" href="#">📋 My Bookings</a>
+      <a class="ud-item" href="#">💰 myWallet</a>
+      <a class="ud-item" href="#">⭐ Rewards</a>
+      <hr class="ud-sep"/>
+      <a class="ud-item danger" href="#" onclick="doLogout();return false;">🚪 Sign Out</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-floats">
+    <div class="float-orb"></div>
+    <div class="float-orb"></div>
+    <div class="float-orb"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>INDIA'S MOST TRUSTED TRAVEL APP</div>
+    <h1 class="hero-title">Travel Smarter,<br>Save <span>Bigger</span> ✈</h1>
+    <p class="hero-subtitle">Flights, Hotels, Trains, Buses & Holiday Packages — all in one place</p>
+
+    <!-- TABS -->
+    <div class="tabs-bar">
+      <button class="tab-btn active" id="tab-flights" onclick="switchTab('flights')">
+        <span class="tab-icon">✈</span> Flights
+      </button>
+      <button class="tab-btn" id="tab-hotels" onclick="switchTab('hotels')">
+        <span class="tab-icon">🏨</span> Hotels
+      </button>
+      <button class="tab-btn" id="tab-holidays" onclick="switchTab('holidays')">
+        <span class="tab-icon">🌅</span> Holidays
+      </button>
+      <button class="tab-btn" id="tab-trains" onclick="switchTab('trains')">
+        <span class="tab-icon">🚂</span> Trains
+      </button>
+      <button class="tab-btn" id="tab-buses" onclick="switchTab('buses')">
+        <span class="tab-icon">🚌</span> Buses
+      </button>
+    </div>
+
+    <!-- SEARCH CARD -->
+    <div class="search-card">
+
+      <!-- FLIGHTS PANEL -->
+      <div class="panel active" id="panel-flights">
+        <div class="trip-toggles">
+          <label class="radio-opt"><input type="radio" name="triptype" value="one" checked/> One Way</label>
+          <label class="radio-opt"><input type="radio" name="triptype" value="round"/> Round Trip</label>
+          <label class="radio-opt"><input type="radio" name="triptype" value="multi"/> Multi City</label>
+        </div>
+        <div class="fields-row" style="position:relative;">
+          <div class="field">
+            <span class="field-lbl">From</span>
+            <input type="text" id="fromCity" value="Delhi" placeholder="City or Airport"/>
+            <div class="field-sub">DEL — Indira Gandhi Intl</div>
+          </div>
+          <button class="swap-btn" onclick="swapCities()" title="Swap">⇄</button>
+          <div class="field" style="flex:1;">
+            <span class="field-lbl">To</span>
+            <input type="text" id="toCity" value="Mumbai" placeholder="City or Airport"/>
+            <div class="field-sub">BOM — Chhatrapati Shivaji Intl</div>
+          </div>
+          <div class="field" style="flex:0.8;">
+            <span class="field-lbl">Departure</span>
+            <input type="date" id="depDate"/>
+            <div class="field-sub">Choose Date</div>
+          </div>
+          <div class="field" style="flex:0.8;opacity:.4;pointer-events:none;" id="retDateField">
+            <span class="field-lbl">Return</span>
+            <input type="date" id="retDate"/>
+            <div class="field-sub">Add Return Date</div>
+          </div>
+        </div>
+        <div class="date-pax-row">
+          <div class="date-f" onclick="openPax()" style="cursor:pointer;">
+            <label>Travellers & Class</label>
+            <div id="paxVal" style="font-size:16px;font-weight:600;color:var(--navy);">1 Traveller</div>
+            <div id="paxClass" style="font-size:11px;color:var(--gray-400);">Economy</div>
+          </div>
+          <div class="date-f" style="flex:1;border-right:1px solid var(--gray-200);">
+            <label>Special Fares (Optional)</label>
+            <select style="width:100%;border:none;outline:none;font-size:14px;font-weight:600;color:var(--navy);background:transparent;cursor:pointer;">
+              <option>Regular</option>
+              <option>Student</option>
+              <option>Senior Citizen</option>
+              <option>Armed Forces</option>
+              <option>Doctor/Nurse</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-row">
+          <button class="btn-search" onclick="searchFlights()">🔍 Search Flights</button>
+        </div>
+      </div>
+
+      <!-- HOTELS PANEL -->
+      <div class="panel" id="panel-hotels">
+        <div class="fields-row">
+          <div class="field" style="flex:2;">
+            <span class="field-lbl">City, Property or Location</span>
+            <input type="text" value="Goa" placeholder="Search..."/>
+            <div class="field-sub">Where do you want to stay?</div>
+          </div>
+          <div class="field">
+            <span class="field-lbl">Check-In</span>
+            <input type="date"/>
+            <div class="field-sub">Select Date</div>
+          </div>
+          <div class="field">
+            <span class="field-lbl">Check-Out</span>
+            <input type="date"/>
+            <div class="field-sub">Select Date</div>
+          </div>
+          <div class="field" onclick="openPax()">
+            <span class="field-lbl">Rooms & Guests</span>
+            <div style="font-size:18px;font-weight:700;color:var(--navy);">1 Room</div>
+            <div style="font-size:11px;color:var(--gray-400);">2 Adults, 0 Children</div>
+          </div>
+        </div>
+        <div class="search-row"><button class="btn-search">🔍 Search Hotels</button></div>
+      </div>
+
+      <!-- HOLIDAYS PANEL -->
+      <div class="panel" id="panel-holidays">
+        <div class="fields-row">
+          <div class="field">
+            <span class="field-lbl">From City</span>
+            <input type="text" value="Delhi"/>
+          </div>
+          <div class="field" style="flex:2;">
+            <span class="field-lbl">Destination</span>
+            <input type="text" value="Goa" placeholder="Choose destination..."/>
+          </div>
+          <div class="field">
+            <span class="field-lbl">Departure Date</span>
+            <input type="date"/>
+          </div>
+          <div class="field">
+            <span class="field-lbl">Duration</span>
+            <select style="width:100%;border:none;outline:none;font-size:16px;font-weight:700;color:var(--navy);background:transparent;cursor:pointer;">
+              <option>3N/4D</option><option>4N/5D</option><option>5N/6D</option><option>7N/8D</option><option>10N/11D</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-row"><button class="btn-search">🔍 Search Packages</button></div>
+      </div>
+
+      <!-- TRAINS PANEL -->
+      <div class="panel" id="panel-trains">
+        <div class="fields-row" style="position:relative;">
+          <div class="field">
+            <span class="field-lbl">From Station</span>
+            <input type="text" value="New Delhi (NDLS)"/>
+          </div>
+          <button class="swap-btn" style="font-size:18px;">⇄</button>
+          <div class="field">
+            <span class="field-lbl">To Station</span>
+            <input type="text" value="Mumbai CST (CSTM)"/>
+          </div>
+          <div class="field">
+            <span class="field-lbl">Journey Date</span>
+            <input type="date"/>
+          </div>
+          <div class="field">
+            <span class="field-lbl">Class</span>
+            <select style="width:100%;border:none;outline:none;font-size:16px;font-weight:700;color:var(--navy);background:transparent;cursor:pointer;">
+              <option>All Classes</option><option>Sleeper (SL)</option><option>3rd AC (3A)</option><option>2nd AC (2A)</option><option>1st AC (1A)</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-row"><button class="btn-search">🔍 Search Trains</button></div>
+      </div>
+
+      <!-- BUSES PANEL -->
+      <div class="panel" id="panel-buses">
+        <div class="fields-row" style="position:relative;">
+          <div class="field">
+            <span class="field-lbl">From</span>
+            <input type="text" value="Bangalore"/>
+          </div>
+          <button class="swap-btn" style="font-size:18px;">⇄</button>
+          <div class="field">
+            <span class="field-lbl">To</span>
+            <input type="text" value="Chennai"/>
+          </div>
+          <div class="field" style="flex:1;">
+            <span class="field-lbl">Journey Date</span>
+            <input type="date"/>
+          </div>
+        </div>
+        <div class="search-row"><button class="btn-search">🔍 Search Buses</button></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TICKER ══════════ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-pill">🎉 MMTFLAT12 — 12% off flights<span class="tg">COPY</span></span>
+    <span class="tick-pill">🏨 HOTELS30 — 30% off hotels<span class="tg">COPY</span></span>
+    <span class="tick-pill">💳 HDFC CC — Extra 10% off<span class="tg">COPY</span></span>
+    <span class="tick-pill">⚡ FIRST — ₹500 off 1st booking<span class="tg">COPY</span></span>
+    <span class="tick-pill">✈ GOINDIGO — Extra ₹300 off<span class="tg">COPY</span></span>
+    <span class="tick-pill">💡 VISA500 — ₹500 Visa cashback<span class="tg">COPY</span></span>
+    <span class="tick-pill">🌴 HOLIDAY7999 — Packages from ₹7999<span class="tg">COPY</span></span>
+    <span class="tick-pill">🚕 CABFIRST — Airport cab at ₹199<span class="tg">COPY</span></span>
+    <!-- duplicates for loop -->
+    <span class="tick-pill">🎉 MMTFLAT12 — 12% off flights<span class="tg">COPY</span></span>
+    <span class="tick-pill">🏨 HOTELS30 — 30% off hotels<span class="tg">COPY</span></span>
+    <span class="tick-pill">💳 HDFC CC — Extra 10% off<span class="tg">COPY</span></span>
+    <span class="tick-pill">⚡ FIRST — ₹500 off 1st booking<span class="tg">COPY</span></span>
+    <span class="tick-pill">✈ GOINDIGO — Extra ₹300 off<span class="tg">COPY</span></span>
+    <span class="tick-pill">💡 VISA500 — ₹500 Visa cashback<span class="tg">COPY</span></span>
+    <span class="tick-pill">🌴 HOLIDAY7999 — Packages from ₹7999<span class="tg">COPY</span></span>
+    <span class="tick-pill">🚕 CABFIRST — Airport cab at ₹199<span class="tg">COPY</span></span>
+  </div>
+</div>
+
+<!-- ══════════ MAIN ══════════ -->
+<main>
+
+  <!-- Welcome Banner (shown after login) -->
+  <div class="welcome-banner" id="welcomeBanner">
+    <div class="wb-left">
+      <div class="wb-av" id="wbAv">US</div>
+      <div>
+        <div class="wb-greet">Welcome back!</div>
+        <div class="wb-name" id="wbName">Traveller</div>
+      </div>
+    </div>
+    <div class="wb-stats">
+      <div class="wb-stat"><div class="sv">5</div><div class="sl">Trips Taken</div></div>
+      <div class="wb-stat"><div class="sv">3,480</div><div class="sl">Reward Pts</div></div>
+      <div class="wb-stat"><div class="sv">Gold</div><div class="sl">Tier Status</div></div>
+    </div>
+  </div>
+
+  <!-- Dashboard (shown after login) -->
+  <div class="dashboard-section" id="dashSection">
+    <div class="wallet-card">
+      <div>
+        <div class="wc-label">myWallet Balance</div>
+        <div class="wc-amount">₹1,250</div>
+        <div class="wc-desc">Use on your next booking · Expires Dec 2025</div>
+      </div>
+      <button class="wc-btn">+ Add Money</button>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card fade-up">
+        <div class="dc-icon">✈️</div>
+        <div class="dc-label">Total Flights</div>
+        <div class="dc-val">5</div>
+        <div class="dc-sub">3 domestic · 2 international</div>
+      </div>
+      <div class="dash-card fade-up">
+        <div class="dc-icon">🏨</div>
+        <div class="dc-label">Hotel Nights</div>
+        <div class="dc-val">12</div>
+        <div class="dc-sub">Avg rating: 4.6 ⭐</div>
+      </div>
+      <div class="dash-card fade-up">
+        <div class="dc-icon">⭐</div>
+        <div class="dc-label">Reward Points</div>
+        <div class="dc-val">3,480</div>
+        <div class="dc-sub">Gold tier · 520 pts to Platinum</div>
+      </div>
+    </div>
+    <div class="sec-hdr" style="margin-bottom:14px;"><h2>Recent Bookings</h2><a href="#">View All →</a></div>
+    <div class="booking-list">
+      <div class="bk-item fade-left">
+        <div class="bk-ico" style="background:#fde8e8;">✈️</div>
+        <div class="bk-info">
+          <div class="bk-route">Delhi → Goa</div>
+          <div class="bk-detail">IndiGo · 6E-201 · May 18, 2025 · 06:00 AM</div>
+        </div>
+        <span class="bk-status conf">Confirmed</span>
+        <div class="bk-price">₹3,499<span>1 Passenger</span></div>
+      </div>
+      <div class="bk-item fade-left">
+        <div class="bk-ico" style="background:#e3f2fd;">🏨</div>
+        <div class="bk-info">
+          <div class="bk-route">Taj Holiday Village · Goa</div>
+          <div class="bk-detail">Check-in: May 18 · Check-out: May 22 · 4 nights</div>
+        </div>
+        <span class="bk-status conf">Confirmed</span>
+        <div class="bk-price">₹18,400<span>4 Nights</span></div>
+      </div>
+      <div class="bk-item fade-left">
+        <div class="bk-ico" style="background:#e8f5e9;">✈️</div>
+        <div class="bk-info">
+          <div class="bk-route">Mumbai → Dubai</div>
+          <div class="bk-detail">Air India · AI-931 · Jun 10, 2025 · 02:30 AM</div>
+        </div>
+        <span class="bk-status soon">Upcoming</span>
+        <div class="bk-price">₹22,000<span>1 Passenger</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flight Results -->
+  <div class="results-panel" id="resultsPanel">
+    <div class="results-hdr">
+      <h3 id="resultsTitle">Delhi → Mumbai</h3>
+      <span id="resultsDate">Showing available flights</span>
+    </div>
+    <div id="flightsList"></div>
+  </div>
+
+  <!-- Quick Links -->
+  <div class="sec">
+    <div class="sec-hdr fade-up"><h2>Plan Your Trip</h2></div>
+    <div class="quick-grid">
+      <a class="ql fade-up" href="#" onclick="switchTab('flights');return false;"><div class="ql-ico">✈️</div><span class="ql-lbl">Flights</span></a>
+      <a class="ql fade-up" href="#" onclick="switchTab('hotels');return false;"><div class="ql-ico">🏨</div><span class="ql-lbl">Hotels</span></a>
+      <a class="ql fade-up" href="#" onclick="switchTab('holidays');return false;"><div class="ql-ico">🌅</div><span class="ql-lbl">Holidays</span></a>
+      <a class="ql fade-up" href="#" onclick="switchTab('trains');return false;"><div class="ql-ico">🚂</div><span class="ql-lbl">Trains</span></a>
+      <a class="ql fade-up" href="#" onclick="switchTab('buses');return false;"><div class="ql-ico">🚌</div><span class="ql-lbl">Buses</span></a>
+      <a class="ql fade-up" href="#"><div class="ql-ico">🚕</div><span class="ql-lbl">Cabs</span></a>
+    </div>
+  </div>
+
+  <!-- Top Destinations Domestic -->
+  <div class="sec">
+    <div class="sec-hdr fade-up"><h2>Top Domestic Destinations</h2><a href="#">View All →</a></div>
+    <div class="dest-grid">
+      <div class="dest-card fade-up" onclick="bookDest('Goa')">
+        <div class="dest-img" style="background:linear-gradient(135deg,#e0f4ff,#b3e0f7);">🏖️<div class="dest-badge">HOT</div></div>
+        <div class="dest-body"><div class="dest-city">Goa</div><div class="dest-type">Beach holidays</div><div class="dest-price">From ₹3,499 <span class="dest-price-old">₹4,899</span></div></div>
+      </div>
+      <div class="dest-card fade-up" onclick="bookDest('Manali')">
+        <div class="dest-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);">🏔️</div>
+        <div class="dest-body"><div class="dest-city">Manali</div><div class="dest-type">Mountain escapes</div><div class="dest-price">From ₹4,999</div></div>
+      </div>
+      <div class="dest-card fade-up" onclick="bookDest('Jaipur')">
+        <div class="dest-img" style="background:linear-gradient(135deg,#fff8e1,#ffe082);">🏰<div class="dest-badge gold">SALE</div></div>
+        <div class="dest-body"><div class="dest-city">Jaipur</div><div class="dest-type">Royal heritage</div><div class="dest-price">From ₹2,799 <span class="dest-price-old">₹3,500</span></div></div>
+      </div>
+      <div class="dest-card fade-up" onclick="bookDest('Kerala')">
+        <div class="dest-img" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7);">🌴</div>
+        <div class="dest-body"><div class="dest-city">Kerala</div><div class="dest-type">Backwater bliss</div><div class="dest-price">From ₹5,299</div></div>
+      </div>
+      <div class="dest-card fade-up" onclick="bookDest('Ladakh')">
+        <div class="dest-img" style="background:linear-gradient(135deg,#ede7f6,#ce93d8);">⛰️</div>
+        <div class="dest-body"><div class="dest-city">Ladakh</div><div class="dest-type">Adventure awaits</div><div class="dest-price">From ₹7,999</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- International -->
+  <div class="sec">
+    <div class="sec-hdr fade-up"><h2>International Destinations</h2><a href="#">View All →</a></div>
+    <div class="dest-grid">
+      <div class="dest-card fade-up">
+        <div class="dest-img" style="background:linear-gradient(135deg,#fce4ec,#f48fb1);">🇹🇭<div class="dest-badge">VISA FREE</div></div>
+        <div class="dest-body"><div class="dest-city">Thailand</div><div class="dest-type">Bangkok · Phuket</div><div class="dest-price">From ₹18,500</div></div>
+      </div>
+      <div class="dest-card fade-up">
+        <div class="dest-img" style="background:linear-gradient(135deg,#fff8e1,#ffcc80);">🇦🇪</div>
+        <div class="dest-body"><div class="dest-city">Dubai</div><div class="dest-type">Luxury & Shopping</div><div class="dest-price">From ₹22,000</div></div>
+      </div>
+      <div class="dest-card fade-up">
+        <div class="dest-img" style="background:linear-gradient(135deg,#e8f5e9,#81c784);">🇸🇬<div class="dest-badge">HOT</div></div>
+        <div class="dest-body"><div class="dest-city">Singapore</div><div class="dest-type">Gardens by the Bay</div><div class="dest-price">From ₹28,000</div></div>
+      </div>
+      <div class="dest-card fade-up">
+        <div class="dest-img" style="background:linear-gradient(135deg,#e3f2fd,#90caf9);">🇮🇩</div>
+        <div class="dest-body"><div class="dest-city">Bali</div><div class="dest-type">Temples & Beaches</div><div class="dest-price">From ₹24,500</div></div>
+      </div>
+      <div class="dest-card fade-up">
+        <div class="dest-img" style="background:linear-gradient(135deg,#ede7f6,#9575cd);">🇲🇾</div>
+        <div class="dest-body"><div class="dest-city">Malaysia</div><div class="dest-type">KL & Penang</div><div class="dest-price">From ₹19,999</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offers -->
+  <div class="sec">
+    <div class="sec-hdr fade-up"><h2>Best Offers For You</h2><a href="#">All Offers →</a></div>
+    <div class="offer-grid">
+      <div class="offer-card fade-up">
+        <div class="offer-ico" style="background:#fde8e8;">✈️</div>
+        <div>
+          <h3>Flat 12% off on Flights</h3>
+          <p>Get flat 12% off on domestic flights. Max discount ₹1200 per person.</p>
+          <span class="offer-code">MMTFLAT12</span>
+        </div>
+      </div>
+      <div class="offer-card fade-up">
+        <div class="offer-ico" style="background:#e3f2fd;">🏨</div>
+        <div>
+          <h3>30% off Hotel Bookings</h3>
+          <p>Save big on hotels. Valid on bookings above ₹3000. Limited period.</p>
+          <span class="offer-code">HOTELS30</span>
+        </div>
+      </div>
+      <div class="offer-card fade-up">
+        <div class="offer-ico" style="background:#e8f5e9;">💳</div>
+        <div>
+          <h3>HDFC Credit Card Offer</h3>
+          <p>Extra 10% instant discount on HDFC Bank credit cards on all bookings.</p>
+          <span class="offer-code">HDFCMMT</span>
+        </div>
+      </div>
+      <div class="offer-card fade-up">
+        <div class="offer-ico" style="background:#fff8e1;">⭐</div>
+        <div>
+          <h3>myBiz — Corporate Travel</h3>
+          <p>Exclusive fares for businesses. Manage team travel with ease & save more.</p>
+          <span class="offer-code">MYBIZ</span>
+        </div>
+      </div>
+      <div class="offer-card fade-up">
+        <div class="offer-ico" style="background:#ede7f6;">🌴</div>
+        <div>
+          <h3>Holiday Packages from ₹7,999</h3>
+          <p>All-inclusive packages. Flights + hotel + sightseeing included.</p>
+          <span class="offer-code">HOLIDAY7999</span>
+        </div>
+      </div>
+      <div class="offer-card fade-up">
+        <div class="offer-ico" style="background:#fce4ec;">🚕</div>
+        <div>
+          <h3>Airport Cab at ₹199</h3>
+          <p>Flat ₹199 for first airport cab ride. Safe, comfortable & on-time.</p>
+          <span class="offer-code">CABFIRST</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="sec">
+    <div class="sec-hdr fade-up"><h2>What Our Travellers Say</h2></div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Booked a last-minute flight to Goa and got an amazing deal. The whole process was super smooth. Highly recommend!"</p>
+        <div class="testi-user">
+          <div class="testi-av" style="background:var(--red);">RK</div>
+          <div><div class="testi-nm">Rahul Kumar</div><div class="testi-loc">🗺 Delhi</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Hotel booking was seamless. Got great discounts and the hotel was exactly as described. Will book again!"</p>
+        <div class="testi-user">
+          <div class="testi-av" style="background:var(--gold);">PS</div>
+          <div><div class="testi-nm">Priya Sharma</div><div class="testi-loc">🗺 Mumbai</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"International holiday package to Thailand was perfectly curated. Everything was taken care of. Loved every moment!"</p>
+        <div class="testi-user">
+          <div class="testi-av" style="background:#2e7d32;">AP</div>
+          <div><div class="testi-nm">Amit Patel</div><div class="testi-loc">🗺 Ahmedabad</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Banner -->
+  <div class="app-banner fade-up">
+    <div>
+      <div class="ab-title">Get the Wander & Wonder App</div>
+      <div class="ab-sub">Book faster, track trips, and unlock exclusive app-only deals</div>
+      <div class="ab-btns">
+        <a class="app-btn" href="#">
+          <span class="app-btn-icon">🍎</span>
+          <span class="app-btn-text"><span class="app-btn-small">Download on the</span><span class="app-btn-big">App Store</span></span>
+        </a>
+        <a class="app-btn" href="#">
+          <span class="app-btn-icon">🤖</span>
+          <span class="app-btn-text"><span class="app-btn-small">Get it on</span><span class="app-btn-big">Google Play</span></span>
+        </a>
+      </div>
+    </div>
+    <div class="ab-phones">📱✈️🏨</div>
+  </div>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Wander & Wonder</div>
+        <p>India's most trusted travel platform. Book flights, hotels, trains, buses, and holiday packages at the best prices.</p>
+        <div class="footer-social">
+          <a class="social-ic" href="#">𝕏</a>
+          <a class="social-ic" href="#">f</a>
+          <a class="social-ic" href="#">in</a>
+          <a class="social-ic" href="#">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">My Bookings</a>
+        <a href="#">Cancel Booking</a>
+        <a href="#">Refunds</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Travel</h4>
+        <a href="#">Domestic Flights</a>
+        <a href="#">International Flights</a>
+        <a href="#">Hotels</a>
+        <a href="#">Holiday Packages</a>
+        <a href="#">Bus Tickets</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Wander & Wonder Pvt. Ltd. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Grievance Policy</a>
+      </div>
+      <div>CIN: L74899DL2000PLC103141</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ LOGIN MODAL ══════════ -->
+<div class="overlay" id="loginModal" onclick="closeModal(event,'loginModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div id="step1">
+      <div class="modal-hdr">
+        <div class="modal-hdr-ico">✈️</div>
+        <h3>Welcome Back!</h3>
+        <p>Login or create your free account</p>
+      </div>
+      <div class="modal-body">
+        <div class="step-dots"><div class="step-dot on"></div><div class="step-dot"></div><div class="step-dot"></div></div>
+        <div class="social-btns">
+          <button class="soc-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.47 2.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+          <button class="soc-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Continue with Facebook
+          </button>
+        </div>
+        <div class="divider">or login with OTP</div>
+        <div class="m-field">
+          <label>Mobile Number or Email</label>
+          <input type="text" id="loginInput" placeholder="e.g. 9876543210 or user@email.com"/>
+        </div>
+        <div class="m-btns">
+          <button class="btn-cancel" onclick="closeModal(null,'loginModal')">Cancel</button>
+          <button class="btn-go" onclick="goOTP()">Send OTP →</button>
+        </div>
+        <div class="terms">By continuing, you agree to our <a href="#">Terms of Service</a> &amp; <a href="#">Privacy Policy</a></div>
+      </div>
+    </div>
+
+    <div id="step2" style="display:none;">
+      <div class="modal-hdr" style="background:linear-gradient(135deg,#c0392b,#922b21);">
+        <div class="modal-hdr-ico">🔐</div>
+        <h3>Verify OTP</h3>
+        <p id="otpMsg">OTP sent to your number</p>
+      </div>
+      <div class="modal-body">
+        <div class="step-dots"><div class="step-dot"></div><div class="step-dot on"></div><div class="step-dot"></div></div>
+        <p style="font-size:13px;color:var(--gray-400);text-align:center;margin-bottom:8px;">Enter the 6-digit OTP</p>
+        <div class="otp-row">
+          <input class="otp-box" maxlength="1" oninput="otpNext(this,1)" id="o1"/>
+          <input class="otp-box" maxlength="1" oninput="otpNext(this,2)" id="o2"/>
+          <input class="otp-box" maxlength="1" oninput="otpNext(this,3)" id="o3"/>
+          <input class="otp-box" maxlength="1" oninput="otpNext(this,4)" id="o4"/>
+          <input class="otp-box" maxlength="1" oninput="otpNext(this,5)" id="o5"/>
+          <input class="otp-box" maxlength="1" id="o6"/>
+        </div>
+        <p style="font-size:12px;color:var(--gray-400);text-align:center;margin-bottom:14px;">Didn't receive? <a href="#" style="color:var(--red);font-weight:600;">Resend OTP</a></p>
+        <div class="m-btns">
+          <button class="btn-cancel" onclick="gotoStep(1)">← Back</button>
+          <button class="btn-go" onclick="verifyOTP()">Verify & Continue →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="step3" style="display:none;">
+      <div class="modal-hdr" style="background:linear-gradient(135deg,#2e7d32,#1b5e20);">
+        <div class="modal-hdr-ico">🎉</div>
+        <h3 id="successHead">Welcome!</h3>
+        <p>You're all set to travel smarter</p>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <div class="step-dots"><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot on"></div></div>
+        <div style="font-size:60px;margin:12px 0;">✅</div>
+        <p style="font-size:14px;color:var(--gray-600);margin-bottom:20px;">Your account is ready. Enjoy exclusive deals and seamless booking.</p>
+        <button class="btn-go" style="width:100%;" onclick="finalLogin()">Start Exploring →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAX MODAL ══════════ -->
+<div class="overlay" id="paxModal" onclick="closeModal(event,'paxModal')">
+  <div class="modal pax-modal" onclick="event.stopPropagation()">
+    <div class="modal-hdr">
+      <div class="modal-hdr-ico">👤</div>
+      <h3>Travellers & Class</h3>
+      <p>Select passengers and cabin class</p>
+    </div>
+    <div class="modal-body">
+      <div class="pax-row">
+        <div><div class="pax-label">Adults</div><div class="pax-sub">12+ years</div></div>
+        <div class="pax-controls">
+          <button class="pax-btn" onclick="chgPax('adults',-1)">−</button>
+          <span class="pax-count" id="adultCnt">1</span>
+          <button class="pax-btn" onclick="chgPax('adults',1)">+</button>
+        </div>
+      </div>
+      <div class="pax-row">
+        <div><div class="pax-label">Children</div><div class="pax-sub">2–12 years</div></div>
+        <div class="pax-controls">
+          <button class="pax-btn" onclick="chgPax('children',-1)">−</button>
+          <span class="pax-count" id="childCnt">0</span>
+          <button class="pax-btn" onclick="chgPax('children',1)">+</button>
+        </div>
+      </div>
+      <div class="pax-row" style="border:none;">
+        <div><div class="pax-label">Infants</div><div class="pax-sub">Under 2 years</div></div>
+        <div class="pax-controls">
+          <button class="pax-btn" onclick="chgPax('infants',-1)">−</button>
+          <span class="pax-count" id="infantCnt">0</span>
+          <button class="pax-btn" onclick="chgPax('infants',1)">+</button>
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <div class="pax-label" style="margin-bottom:10px;">Cabin Class</div>
+        <div class="class-grid">
+          <button class="cls-btn sel" onclick="selClass(this,'Economy')">Economy</button>
+          <button class="cls-btn" onclick="selClass(this,'Premium Economy')">Premium Economy</button>
+          <button class="cls-btn" onclick="selClass(this,'Business')">Business</button>
+          <button class="cls-btn" onclick="selClass(this,'First Class')">First Class</button>
+        </div>
+      </div>
+      <div class="m-btns" style="margin-top:20px;">
+        <button class="btn-cancel" onclick="closeModal(null,'paxModal')">Cancel</button>
+        <button class="btn-go" onclick="applyPax()">Apply</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── State ──
+var pax={adults:1,children:0,infants:0,cls:'Economy'};
+var user=null;
+
+// ── Init ──
+document.addEventListener('DOMContentLoaded',function(){
+  // Set today's date as default
+  var today=new Date().toISOString().split('T')[0];
+  var d=document.getElementById('depDate');
+  if(d) d.value=today;
+
+  // Scroll animations
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('visible');}
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.fade-up,.fade-left').forEach(function(el){obs.observe(el);});
+
+  // Round trip toggle
+  document.querySelectorAll('input[name="triptype"]').forEach(function(r){
+    r.addEventListener('change',function(){
+      var rf=document.getElementById('retDateField');
+      if(rf) rf.style.opacity=this.value==='round'?'1':'0.4',rf.style.pointerEvents=this.value==='round'?'auto':'none';
+    });
+  });
+
+  // Copy coupon codes
+  document.querySelectorAll('.offer-code').forEach(function(c){
+    c.style.cursor='pointer';
+    c.addEventListener('click',function(){
+      var txt=this.textContent;
+      navigator.clipboard&&navigator.clipboard.writeText(txt);
+      var orig=this.textContent;
+      this.textContent='✓ Copied!';
+      this.style.background='#e8f5e9';this.style.color='#2e7d32';
+      setTimeout(function(){c.textContent=orig;c.style.background='';c.style.color='';},1500);
+    });
+  });
+
+  // Copy ticker pills
+  document.querySelectorAll('.tick-pill').forEach(function(p){
+    p.addEventListener('click',function(){
+      var code=this.textContent.split('—')[0].trim();
+      navigator.clipboard&&navigator.clipboard.writeText(code);
+      var tg=this.querySelector('.tg');
+      if(tg){var o=tg.textContent;tg.textContent='✓';setTimeout(function(){tg.textContent=o;},1200);}
+    });
+  });
+});
+
+// ── Tab switching ──
+function switchTab(t){
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  var tb=document.getElementById('tab-'+t);
+  if(tb) tb.classList.add('active');
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  var pp=document.getElementById('panel-'+t);
+  if(pp) pp.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active');});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Swap cities ──
+function swapCities(){
+  var f=document.getElementById('fromCity');
+  var t=document.getElementById('toCity');
+  if(f&&t){var tmp=f.value;f.value=t.value;t.value=tmp;}
+}
+
+// ── Search Flights ──
+var airlines=[
+  {name:'IndiGo',code:'6E',color:'#0052cc',dep:'06:00',arr:'08:15',dur:'2h 15m',price:3499,stops:'Non-stop'},
+  {name:'Air India',code:'AI',color:'#c0392b',dep:'08:30',arr:'10:50',dur:'2h 20m',price:4299,stops:'Non-stop'},
+  {name:'SpiceJet',code:'SG',color:'#e74c3c',dep:'11:00',arr:'13:30',dur:'2h 30m',price:2999,stops:'Non-stop'},
+  {name:'Vistara',code:'UK',color:'#7b2d8b',dep:'14:15',arr:'16:35',dur:'2h 20m',price:5499,stops:'Non-stop'},
+  {name:'GoAir',code:'G8',color:'#27ae60',dep:'17:00',arr:'20:10',dur:'3h 10m',price:2799,stops:'1 Stop'},
+];
+
+function searchFlights(){
+  var from=document.getElementById('fromCity').value||'Delhi';
+  var to=document.getElementById('toCity').value||'Mumbai';
+  var dep=document.getElementById('depDate').value;
+  var panel=document.getElementById('resultsPanel');
+  var title=document.getElementById('resultsTitle');
+  var dateEl=document.getElementById('resultsDate');
+  var list=document.getElementById('flightsList');
+  title.textContent=from+' → '+to;
+  dateEl.textContent=dep?new Date(dep).toDateString():'Today';
+  list.innerHTML='';
+  airlines.sort(function(a,b){return a.price-b.price;}).forEach(function(a,i){
+    var div=document.createElement('div');
+    div.className='flight-item';
+    div.style.animationDelay=(i*60)+'ms';
+    var cheapTag=i===0?'<span style="background:#e8f5e9;color:#2e7d32;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;margin-left:8px;">CHEAPEST</span>':'';
+    div.innerHTML=
+      '<div class="al-logo" style="background:'+a.color+'">'+a.code+'</div>'+
+      '<div class="fl-times">'+
+        '<div class="fl-route">'+
+          '<span class="fl-time">'+a.dep+'</span>'+
+          '<div class="fl-mid"><div class="fl-mid-line"></div><div class="fl-dur">'+a.dur+'</div></div>'+
+          '<span class="fl-time">'+a.arr+'</span>'+
+        '</div>'+
+        '<div class="fl-meta">'+a.name+' · <span class="fl-stop">'+a.stops+'</span>'+cheapTag+'</div>'+
+      '</div>'+
+      '<div class="fl-price">'+
+        '<div class="fl-amount">₹'+a.price.toLocaleString('en-IN')+'</div>'+
+        '<div class="fl-per">per person</div>'+
+        '<button class="fl-book" onclick="alert(\'Booking '+a.name+' — ₹'+a.price.toLocaleString('en-IN')+'...\')">Book Now</button>'+
+      '</div>';
+    list.appendChild(div);
+  });
+  panel.classList.add('show');
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function bookDest(dest){
+  var tc=document.getElementById('toCity');
+  if(tc) tc.value=dest;
+  switchTab('flights');
+}
+
+// ── PAX ──
+function openPax(){document.getElementById('paxModal').classList.add('open');}
+function chgPax(t,d){
+  if(t==='adults') pax.adults=Math.max(1,Math.min(9,pax.adults+d));
+  if(t==='children') pax.children=Math.max(0,Math.min(6,pax.children+d));
+  if(t==='infants') pax.infants=Math.max(0,Math.min(pax.adults,pax.infants+d));
+  document.getElementById('adultCnt').textContent=pax.adults;
+  document.getElementById('childCnt').textContent=pax.children;
+  document.getElementById('infantCnt').textContent=pax.infants;
+}
+function selClass(btn,cls){
+  pax.cls=cls;
+  document.querySelectorAll('.cls-btn').forEach(function(b){b.classList.remove('sel');});
+  btn.classList.add('sel');
+}
+function applyPax(){
+  var total=pax.adults+pax.children;
+  document.getElementById('paxVal').textContent=total+' Traveller'+(total>1?'s':'');
+  document.getElementById('paxClass').textContent=pax.cls;
+  closeModal(null,'paxModal');
+}
+
+// ── LOGIN MODAL ──
+function openLogin(){document.getElementById('loginModal').classList.add('open');}
+function closeModal(e,id){
+  if(!e||e.target===document.getElementById(id))
+    document.getElementById(id).classList.remove('open');
+}
+function gotoStep(n){
+  [1,2,3].forEach(function(i){
+    document.getElementById('step'+i).style.display=i===n?'block':'none';
+  });
+}
+function goOTP(){
+  var inp=document.getElementById('loginInput').value.trim();
+  if(!inp){document.getElementById('loginInput').focus();return;}
+  document.getElementById('otpMsg').textContent='OTP sent to '+inp;
+  gotoStep(2);
+  setTimeout(function(){document.getElementById('o1').focus();},100);
+}
+function otpNext(el,n){
+  if(el.value.length===1&&n<6) document.getElementById('o'+( n+1)).focus();
+}
+function verifyOTP(){
+  var otp='';
+  for(var i=1;i<=6;i++) otp+=document.getElementById('o'+i).value;
+  if(otp.length<4){document.getElementById('o1').focus();return;}
+  var inp=document.getElementById('loginInput').value.trim();
+  var name=inp.includes('@')?inp.split('@')[0]:'Traveller';
+  name=name.charAt(0).toUpperCase()+name.slice(1);
+  user={name:name,email:inp,initials:name.slice(0,2).toUpperCase()};
+  document.getElementById('successHead').textContent='Hey '+name+'! 🎉';
+  gotoStep(3);
+}
+function finalLogin(){
+  document.getElementById('loginModal').classList.remove('open');
+  applyLoggedIn(user);
+}
+function applyLoggedIn(u){
+  document.getElementById('navLoginBtn').style.display='none';
+  var ub=document.getElementById('navUserBtn');
+  ub.style.display='flex';
+  document.getElementById('navAv').textContent=u.initials;
+  document.getElementById('navUname').textContent=u.name.split(' ')[0];
+  document.getElementById('udName').textContent=u.name;
+  document.getElementById('udEmail').textContent=u.email;
+  document.getElementById('wbAv').textContent=u.initials;
+  document.getElementById('wbName').textContent=u.name;
+  document.getElementById('welcomeBanner').classList.add('show');
+  document.getElementById('dashSection').classList.add('show');
+  document.getElementById('dashSection').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function toggleDd(){document.getElementById('userDd').classList.toggle('open');}
+document.addEventListener('click',function(e){
+  var nr=document.getElementById('navRight');
+  if(nr&&!nr.contains(e.target)) document.getElementById('userDd').classList.remove('open');
+});
+function doLogout(){
+  user=null;
+  document.getElementById('navLoginBtn').style.display='';
+  document.getElementById('navUserBtn').style.display='none';
+  document.getElementById('welcomeBanner').classList.remove('show');
+  document.getElementById('dashSection').classList.remove('show');
+  document.getElementById('userDd').classList.remove('open');
+  document.getElementById('loginInput').value='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
